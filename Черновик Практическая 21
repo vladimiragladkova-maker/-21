@@ -13,7 +13,9 @@ int main() {
 	int visota;
 	int j = 1;
 	int i = 1;
-	cout << "[ + ] Программа - “Геометрические фигуры”" << endl << endl << "[ 1 ] Линия" << endl << "[ 2 ] Квадрат" << endl << "[ 3 ] Прямоугольник" << endl << "[ 4 ] Треугольник" << endl << "[ 5 ] Решетка" << endl << "[ 6 ] Крестик" << endl << "[ 7 ] Плюс" << endl << "[ 8 ] Ромб" << endl << "[ 9 ] Змейка" << endl << "[ 9 ] Рекурсивный квадрат" << endl << "[+] Выберите фигуру : ";
+	int f = 1;
+	int e = 1;
+	cout << "[ + ] Программа - “Геометрические фигуры”" << endl << endl << "[ 1 ] Линия" << endl << "[ 2 ] Квадрат" << endl << "[ 3 ] Прямоугольник" << endl << "[ 4 ] Треугольник" << endl << "[ 5 ] Решетка" << endl << "[ 6 ] Крестик" << endl << "[ 7 ] Плюс" << endl << "[ 8 ] Ромб" << endl << "[ 9 ] Змейка" << endl << "[ 10 ] Рекурсивный квадрат" << endl << "[+] Выберите фигуру : ";
 	cin >> number;
 	system("cls");
 	if (number == 1)
@@ -490,121 +492,181 @@ int main() {
 		cin >> material;
 		cout << endl;
 		system("cls");
-		for (int y = 1; y < size + 1; y++)
+		if (size == 5)
 		{
-			if (y == 1 or y == size)
+			while (j <= size)
 			{
-				for (int x = 0; x < size; x++)
+				i = 1;
+				if (j == 3 or j == size - 2)
 				{
-					cout << " " << material;
-				}
-				cout << endl;
-			}
-			else
-			{
-				while (size != 0)
-				{
-					if (y % 3 == 0)
+					cout << material;
+					while (i < (size - (size - 4)) / 2)
 					{
-						for (int x = 0; x < size; x++)
-						{
-							cout << material << " ";
-							for (int z = 0; z < size - 4; z++)
-							{
-								cout << " " << material;
-							}
-							cout << " " << material;
-						}
-						cout << endl;
-						size = size - 4;
+						cout << "   ";
+						i = i + 1;
 					}
-					else if (y % 2 == 0)
+					i = 1;
+					while (i <= size - 4)
 					{
-						for (int x = 0; x < size; x++)
-						{
-							for (int z = 0; z < y / 2; z++)
-							{
-								cout << " " << material;
-							}
-							cout << "   ";
-							for (int z = 0; z < y / 2; z++)
-							{
-								cout << " " << material;
-							}
-							
-						}
+						cout << material << " ";
+						i = i + 1;
 					}
-				}	
-			}
-		}
-			cout << endl;
-	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		for (int y = 1; y < size + 1; y++)
-		{
-			if (y == 1 or y == size)
-			{
-				for (int x = 0; x < size; x++)
-				{
-					cout << " " << material;
-				}
-				cout << endl;
-			}
-			else if (y == (size + 1) / 2)
-			{
-				for (int x = 0; x < size; x++)
-				{
-					if (x = (size + 1) / 2)
-					{
-						cout << material;
-					}
-					else
+					i = 1;
+					while (i < (size - (size - 4)) / 2)
 					{
 						cout << "  ";
+						i = i + 1;
 					}
+					cout << material;
+
+				}
+				else if (j == 1)
+				{
+					while (i <= size)
+					{
+						cout << material << " ";
+						i = i + 1;
+					}
+				}
+				else if (j == size)
+				{
+					while (i <= size)
+					{
+						cout << material << " ";
+						i = i + 1;
+					}
+				}
+				else if (j > 3 and j < size - 2)
+				{
+					cout << material;
+					while (i < (size - (size - 4)) / 2)
+					{
+						cout << "   ";
+						i = i + 1;
+					}
+					i = 2;
+					cout << material;
+					while (i <= size - 4 - 1)
+					{
+						cout << "  ";
+						i = i + 1;
+					}
+					cout << " " << material;
+					i = 1;
+					while (i < (size - (size - 4)) / 2)
+					{
+						cout << "  ";
+						i = i + 1;
+					}
+					cout << " " << material;
+				}
+				else if (size != 1)
+				{
+					i = 1;
+					cout << material;
+					while (i <= size * 2 - 3)
+					{
+						cout << " ";
+						i = i + 1;
+					}
+					cout << material;
 				}
 				cout << endl;
+				j = j + 1;
 			}
-			else if (y % 3 == 0)
+		}
+		else
+		{
+			f = size;
+			while (f > 1)
 			{
-				while (size != 1)
+				f = f - 4;
+				e = e + 1;
+			}
+			for (int z = 0; z < e; z++)
+			{
+				while (j <= size)
 				{
-					for (int x = 0; x < size; x++)
+					i = 1;
+					if (j % 3 == 0)
 					{
-						for (int z = 0; z < (size - (size - 4)) / 2; z++)
+						cout << material;
+						while (i < (size - (size - 4)) / 2)
+						{
+							cout << "   ";
+							i = i + 1;
+						}
+						i = 1;
+						while (i <= size - 4)
+						{
+							cout << material << " ";
+							i = i + 1;
+						}
+						i = 1;
+						while (i < (size - (size - 4)) / 2)
 						{
 							cout << "  ";
+							i = i + 1;
 						}
-						for (int z = 0; z < size - 4; z++)
+						cout << material;
+
+					}
+					else if (j == 1)
+					{
+						while (i <= size)
 						{
-							cout << " " << material;
-						}
-						for (int z = 0; z < (size - (size - 4)) / 2; z++)
-						{
-							cout << "  ";
+							cout << material << " ";
+							i = i + 1;
 						}
 					}
+					else if (j == size)
+					{
+						while (i <= size)
+						{
+							cout << material << " ";
+							i = i + 1;
+						}
+					}
+					else if (j > 2 and j % 3 != 0)
+					{
+						cout << material;
+						while (i < (size - (size - 4)) / 2)
+						{
+							cout << "   ";
+							i = i + 1;
+						}
+						i = 2;
+						cout << material;
+						while (i <= size - 4 - 1)
+						{
+							cout << "  ";
+							i = i + 1;
+						}
+						cout << " " << material;
+						i = 1;
+						while (i < (size - (size - 4)) / 2)
+						{
+							cout << "  ";
+							i = i + 1;
+						}
+						cout << " " << material;
+					}
+					else if (size != 1)
+					{
+						i = 1;
+						cout << material;
+						while (i <= size * 2 - 3)
+						{
+							cout << " ";
+							i = i + 1;
+						}
+						cout << material;
+					}
 					cout << endl;
-					size = size - 4;
+					j = j + 1;
 				}
-				
 			}
-			cout << endl;
 		}
+	}
 	return 0;
 }
